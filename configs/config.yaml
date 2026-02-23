@@ -1,0 +1,38 @@
+data:
+  raw_path: "data/raw/customers.csv"
+  processed_path: "data/processed/customers_processed.csv"
+  features_path: "data/processed/features.csv"
+
+features:
+  rfm_features: true
+  scaling_method: "standard"  # standard, minmax, robust
+  encoding_method: "onehot"
+
+model:
+  kmeans:
+    n_clusters: 4
+    random_state: 42
+    max_iter: 300
+  hierarchical:
+    n_clusters: 4
+    linkage: "ward"
+
+evaluation:
+  metrics:
+    - silhouette_score
+    - davies_bouldin_score
+    - calinski_harabasz_score
+
+mlflow:
+  experiment_name: "customer_segmentation"
+  tracking_uri: "mlruns"
+
+drift:
+  reference_window: 30
+  current_window: 7
+  threshold: 0.1
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  model_path: "models/model.pkl"

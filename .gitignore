@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Data
+data/raw/*.csv
+data/processed/*.csv
+*.pkl
+*.joblib
+
+# Models
+models/*.pkl
+models/*.h5
+models/*.pt
+
+# MLflow
+mlruns/
+mlartifacts/
+
+# Reports
+reports/*.html
+reports/*.png
+reports/drift/
+
+# Jupyter
+.ipynb_checkpoints
+*.ipynb
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Feast
+feature_store/data/
+*.db
+
+# Environment
+.env
+.env.local
